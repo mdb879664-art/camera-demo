@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Demo</title>
+</head>
+<body>
+
+<h3>📸 Camera Permission Required</h3>
+<p>Click Start Camera and allow permission</p>
+
+<button onclick="startCamera()">Start Camera</button>
+<br><br>
+<video id="video" autoplay width="300"></video>
+<br><br>
+<button onclick="takePhoto()">Take Photo</button>
+<br><br>
+<canvas id="canvas" width="300" height="200"></canvas>
+
+<script>
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+
+function startCamera() {
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+      video.srcObject = stream;
+    })
+    .catch(err => {
+      alert("Camera permission denied");
+    });
+}
+
+function takePhoto() {
+  let ctx = canvas.getContext("2d");
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+}
+</script>
+
+</body>
+</html>
